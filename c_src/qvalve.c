@@ -514,7 +514,7 @@ void print_usage_and_exit(void) {
     "                              process ID\n"
     "Retuen  : Return 0 only when finished successfully\n"
     "Package      : tokideli\n"
-    "Version      : 1.2.0\n"
+    "Version      : 1.3.0\n"
     "Last Updated : 2026-11-12 10:45:27 JST\n"
     "               (POSIX C language)\n"
     "\n"
@@ -579,7 +579,7 @@ for (i=0; *(gpszCmdname+i)!='\0'; i++) {
 }
 
 if (argc>=2 && strcmp(argv[1],"--version")==0) {
-  printf("%s (tokideli) 1.2.0\n", gpszCmdname);
+  printf("%s (tokideli) 1.3.0\n", gpszCmdname);
   return 0;
 }
 if (setenv("POSIXLY_CORRECT","1",1) < 0) {

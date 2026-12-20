@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.3.0] - 2026-12-21
 
 ### Added
 
@@ -38,6 +38,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- `herewego`: when `premature` was given and the command was re-invoked
+  in a tight loop (e.g. `while herewego 2-0.2 >/dev/null; do ...; done`)
+  faster than `premature` itself, the "next nice round time" search
+  kept re-deriving the same boundary it had just targeted, whose
+  premature-adjusted sleep target was already in the past, so
+  `clock_nanosleep()` returned immediately instead of sleeping. This
+  made the loop body fire repeatedly in a burst throughout the
+  `[boundary-premature, boundary)` window on every cycle, instead of
+  once per `interval` as documented (and in contrast to the no-burst
+  behavior the manual's "Examples" section promises against `valve`).
+  Fixed by running the search against `now + premature` instead of
+  `now`, so the resulting boundary always satisfies
+  `boundary - premature > now`; behavior with no `premature` is
+  unchanged.
 - `qvalve`: sending the process SIGHUP, while a regular file is used as
   the controlfile, was documented to force an immediate re-read of it
   (instead of waiting for the next periodic poll), but actually crashed
