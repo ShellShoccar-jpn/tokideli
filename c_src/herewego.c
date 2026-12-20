@@ -115,7 +115,7 @@
 #                  (if it doesn't work)
 # How to compile : cc -O3 -std=c99 -o __CMDNAME__ __SRCNAME__ -lrt
 #
-# Written by Shell-Shoccar Japan (@shellshoccarjpn) on 2026-10-09
+# Written by Shell-Shoccar Japan (@shellshoccarjpn) on 2026-12-21
 #
 # This is a public-domain software (CC0). It means that all of the
 # people can use this for any purposes with no restrictions at all.
@@ -320,7 +320,7 @@ void print_usage_and_exit(void) {
     "\n"
     "Package      : tokideli\n"
     "Version      : 1.2.0\n"
-    "Last Updated : 2026-10-09 16:06:06 JST\n"
+    "Last Updated : 2026-12-21 01:25:54 JST\n"
     "               (POSIX C language)\n"
     "\n"
     "Shell-Shoccar Japan (@shellshoccarjpn), No rights reserved.\n"
@@ -464,9 +464,11 @@ if (change_to_rtprocess(giPrio)==-1) {print_usage_and_exit();}
 /*=== Calculate the time this command should exit ==================*/
 tsadd(tsT0,gi8Mini);
 if (gi8Intv>0) {
-  i8=tsmod(tsT0,gi8Intv);
-  if (i8!=0) {tssub(tsT0,i8);tsadd(tsT0,gi8Intv);}
   memcpy(&tsRep,&tsT0,sizeof(tmsp));
+  tsadd(tsRep,gi8Prem);
+  i8=tsmod(tsRep,gi8Intv);
+  if (i8!=0) {tssub(tsRep,i8);tsadd(tsRep,gi8Intv);}
+  memcpy(&tsT0,&tsRep,sizeof(tmsp));
   tssub(tsT0,gi8Prem);
 } else         {
   memcpy(&tsRep,&tsT0,sizeof(tmsp));
